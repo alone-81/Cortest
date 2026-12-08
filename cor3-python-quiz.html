@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COR3 // Python 基础训练协议</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<!-- ===================== 欢迎 / 登录 ===================== -->
+<div id="login">
+  <div class="login-card">
+    <div class="cor3" data-dbg="1">COR3</div>
+    <div class="sub" data-dbg="2">PYTHON TRAINING PROTOCOL // 2251 · CODE EDUCATION SEQUENCE</div>
+    <div class="wh1">欢迎来到我们的 Python 代码学习</div>
+    <p class="wp"><b>背景故事：</b>2251 年，COR3 是全球最大的代码教育机构。你是一名见习学员，必须依次通过 <b>9 位导师</b>的考核，才能获得「Python 基础认证」，进入正式开发序列。</p>
+    <p class="wp">每一位导师都会先<b>讲解知识点</b>、和你<b>一问一答</b>确认理解，再布置练习。每次只做一道题，做完导师会点评、讲常见问题，还会把<b>知识卡片</b>送到你的桌面。</p>
+    <p class="wp">写代码时如果报错，<b>老师9「全场实力担当」</b>会在联系人里鼓励你、带你一点点分析；连续 9 次报错，他才会给出示例代码。</p>
+    <div class="rule"></div>
+    <div class="login-row">
+      <input id="loginName" type="hidden" value="见习学员">
+      <button id="loginBtn" class="btn" style="flex:1">进入系统</button>
+      <button id="resetAll" class="btn amber" type="button">重置进度</button>
+    </div>
+    <div class="tagline" data-dbg="3">COR3 SYSTEM // 演示用途 · 非官方网站</div>
+  </div>
+</div>
+
+<!-- ===================== 桌面 ===================== -->
+<div id="desktop">
+  <div id="topbar">
+    <span class="tb-name" id="hudUser">学员=—</span>
+    <span class="tb-sp">|</span>
+    <span class="tb-stat" id="hudCr">CR 0</span>
+    <span class="tb-sp">|</span>
+    <span class="tb-stat" id="hudProg">进度 0/32</span>
+    <span class="tb-sp">|</span>
+    <span class="tb-stat" id="hudStage">阶段 —</span>
+    <button id="resetTop" class="btn sm" style="margin-left:auto">⟲ 重置</button>
+  </div>
+
+  <div id="icons">
+    <div class="ic" data-win="winTerm"><div class="glyph">▸_</div><div class="name">终端</div></div>
+    <div class="ic" id="icClass" data-win="winClass"><div class="glyph">⌘</div><div class="name">云编程教室</div></div>
+    <div class="ic" id="icContact" data-win="winContact"><div class="glyph">✉</div><div class="name">联系人</div></div>
+    <div class="ic" id="icStory" data-win="winStory"><div class="glyph">▤</div><div class="name">剧情档案</div></div>
+    <div class="ic" id="icNotes" data-win="winNotes"><div class="glyph">❖</div><div class="name">知识笔记</div></div>
+    <div class="ic" id="icExam" data-win="winExam"><div class="glyph">✦</div><div class="name">测试中心</div></div>
+  </div>
+
+  <div id="cardShelf">
+    <div class="shelf-head">// KNOWLEDGE CARDS · 知识卡片</div>
+    <div id="cardShelfList"><div class="shelf-empty">完成题目后，导师会把<br>知识卡片送到这里。</div></div>
+  </div>
+
+  <!-- 终端 -->
+  <div class="win hidden" id="winTerm" style="left:130px;top:64px;width:560px;height:380px">
+    <div class="win-head"><span class="win-dot"></span><span class="win-title">终端 // TERMINAL</span><button class="win-x">×</button></div>
+    <div class="win-body" id="termBody">
+      <div id="termOut"></div>
+      <div id="termInRow">
+        <span style="color:var(--green)">&gt;</span>
+        <input id="termIn" autocomplete="off" placeholder="输入 help 查看命令">
+      </div>
+    </div>
+  </div>
+
+  <!-- 云编程教室 -->
+  <div class="win hidden" id="winClass" style="left:200px;top:80px;width:700px;height:600px">
+    <div class="win-head"><span class="win-dot"></span><span class="win-title">云编程教室 // CODE LAB</span><button class="win-x">×</button></div>
+    <div class="win-body">
+      <div class="class-wrap" id="classWrap"></div>
+    </div>
+  </div>
+
+  <!-- 联系人（列表 + 聊天 + 数据库 一体）-->
+  <div class="win hidden" id="winContact" style="left:260px;top:70px;width:760px;height:560px">
+    <div class="win-head"><span class="win-dot"></span><span class="win-title">联系人 // TEACHER CHANNEL</span><button class="win-x">×</button></div>
+    <div class="win-body">
+      <div class="contact-wrap">
+        <div class="c-list">
+          <div class="c-list-head"><span>联系人</span><button id="addBtn" class="c-add" title="添加联系人">+</button></div>
+          <div id="addBox" class="add-box hidden">
+            <input id="addIdInput" class="inp" placeholder="输入 6 位数字 IID" maxlength="6" autocomplete="off">
+            <div class="row"><button id="addOk" class="btn">确认</button><button id="addCancel" class="btn">取消</button></div>
+          </div>
+          <div id="contactList"></div>
+        </div>
+        <div class="c-main">
+          <div class="c-chat-head" id="chatHead">选择一个联系人开始对话</div>
+          <div id="chatBody"></div>
+          <div class="db-row">
+            <input id="dbInput" class="inp" type="text" placeholder="数据库查询：输入老师编号" autocomplete="off">
+            <button id="dbBtn" class="btn">[ 查询 ]</button>
+          </div>
+          <div class="db-note">// CORIE 联系人数据库：输入编号查询导师档案 → 得到 6 位数字 IID → 点左上角 ＋ 输入 IID 添加。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 剧情档案 -->
+  <div class="win hidden" id="winStory" style="left:320px;top:90px;width:620px;height:480px">
+    <div class="win-head"><span class="win-dot"></span><span class="win-title">剧情档案 // STORY ARCHIVE</span><button class="win-x">×</button></div>
+    <div class="win-body" id="storyBody"></div>
+  </div>
+
+  <!-- 知识笔记 -->
+  <div class="win hidden" id="winNotes" style="left:360px;top:100px;width:640px;height:500px">
+    <div class="win-head"><span class="win-dot"></span><span class="win-title">知识笔记 // STUDY NOTES</span><button class="win-x">×</button></div>
+    <div class="win-body" id="notesBody"></div>
+  </div>
+
+  <!-- 测试中心 -->
+  <div class="win hidden" id="winExam" style="left:400px;top:110px;width:620px;height:520px">
+    <div class="win-head"><span class="win-dot"></span><span class="win-title">测试中心 // EXAM CENTER</span><button class="win-x">×</button></div>
+    <div class="win-body" id="examBody"></div>
+  </div>
+
+  <!-- 维护控制台（隐藏，需激活） -->
+  <div class="win hidden" id="winDebug" style="left:150px;top:70px;width:600px;height:520px">
+    <div class="win-head"><span class="win-dot"></span><span class="win-title">MAINTENANCE // 系统维护</span><button class="win-x">×</button></div>
+    <div class="win-body">
+      <div class="task-tag">管理员控制台 · 维护用途</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+        <button class="btn" id="dbgPass">[ 通过当前题 ]</button>
+        <button class="btn" id="dbgUnlock">[ 全部解锁 ]</button>
+        <button class="btn" id="dbgExamAll">[ 发布全部试卷 ]</button>
+        <button class="btn" id="dbgCheck">[ 完整性自检 ]</button>
+        <button class="btn amber" id="dbgWipe">[ 清空存档 ]</button>
+      </div>
+      <div class="task-tag" style="margin-top:6px">跳转到　老师
+        <select id="dbgTi" class="inp" style="width:110px"><option value="0">老师1</option><option value="1">老师2</option><option value="2">老师3</option><option value="3">老师4</option><option value="4">老师5</option><option value="5">老师6</option><option value="6">老师7</option><option value="7">老师8</option></select>
+        第 <select id="dbgQi" class="inp" style="width:70px"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select> 题
+        <button class="btn" id="dbgGo">[ 跳转 ]</button>
+      </div>
+      <pre id="dbgOut" style="white-space:pre-wrap;font-size:11px;color:var(--dim);max-height:250px;overflow:auto;margin-top:10px">待命。</pre>
+    </div>
+  </div>
+
+  <div id="taskbar">
+    <button class="tb-app" data-win="winTerm">终端</button>
+    <button class="tb-app" data-win="winClass">云编程教室</button>
+    <button class="tb-app" data-win="winContact">联系人</button>
+    <button class="tb-app" data-win="winStory">剧情档案</button>
+    <button class="tb-app" data-win="winNotes">知识笔记</button>
+    <button class="tb-app" data-win="winExam">测试中心</button>
+    <div class="tb-spacer"></div>
+    <div class="tb-note hidden" id="dbgDot" style="cursor:pointer;letter-spacing:1px;color:var(--amber)" title="维护面板 Ctrl+Shift+D">◈ 维护</div>
+    <div class="tb-note">COR3 SYSTEM // 演示用途 · 非官方网站</div>
+  </div>
+</div>
+
+<!-- 弹窗 -->
+<div id="modalMask" class="hidden">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div id="toast"></div>
+
+<script src="secure.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

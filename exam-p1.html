@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 基础阶段测试卷 · 第 1—3 课（可提交版）</title>
+<link rel="stylesheet" href="exam-p1.css">
+</head>
+<body data-paper="p1">
+
+<div class="shell">
+
+  <div class="toolbar">
+    <div class="tb-left" id="tbLeft">填完点右侧<b>提交试卷</b>，系统自动判分并展开解析</div>
+    <div class="tb-right">
+      <button class="btn-main" id="btnSubmit" type="button">提交试卷 · 查看解析</button>
+      <button class="btn-ghost" id="btnReset" type="button">重新作答</button>
+      <button class="btn-ghost" id="btnPrint" type="button">打印 / 保存 PDF</button>
+      <button class="btn-ghost" id="btnExport" type="button">导出成绩单</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="rhead">
+      <div class="rbig"><b id="scoreNum">0</b><span id="scoreDen">/ 74</span></div>
+      <div class="rmeta">
+        <div class="rgrade" id="rgrade"></div>
+        <div class="rdetail" id="rdetail"></div>
+      </div>
+    </div>
+    <ul class="rlist" id="rlist"></ul>
+    <p class="rnote" id="rnote"></p>
+  </div>
+
+  <div class="paper">
+
+    <div class="head">
+      <div class="kicker">Python 零基础入门 · 第 1—3 课</div>
+      <h1>Python 基础阶段测试卷</h1>
+      <div class="meta">
+        <span>满分 <b>74</b> 分</span>
+        <span>共 <b>26</b> 题</span>
+        <span>建议用时 <b>40</b> 分钟</span>
+        <span>全部自动判分 · 编程大题在云编程教室完成</span>
+      </div>
+      <div class="info-bar">
+        <span>班级 <input type="text" id="fClass" placeholder=""></span>
+        <span>姓名 <input type="text" id="fName" placeholder=""></span>
+        <span>学号 <input type="text" id="fNo" placeholder=""></span>
+      </div>
+    </div>
+
+    <div class="scope">
+      <p><b>第 1 课 · 解锁天阶功法</b>　注释（<code>#</code> 与 <code>'''</code>）、<code>print()</code>、变量与命名、<code>type()</code>、<code>import</code>、<code>time.sleep()</code></p>
+      <p><b>第 2 课 · 恋爱缘分检测器</b>　<code>input()</code>、比较运算符、<code>if / if-else / if-elif-else</code>、随机数</p>
+      <p><b>第 3 课 · 拼夕夕提现模拟器</b>　<code>for</code> 循环与 <code>range()</code>、累加器、<code>break / continue</code>、目标门槛判断</p>
+      <p>说明：单选题、判断题、填空题、代码阅读题由系统自动判分（共 74 分）。<b>编程大题</b>不在本卷作答——提交本卷后，老师 9 会通知你前往<b>云编程教室</b>完成编程大题。</p>
+    </div>
+
+    <!-- ================= 一、单选题 ================= -->
+    <h2>一、单选题<span class="sub-h">第 1—10 题 · 每题 3 分 · 共 30 分</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="1" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">01</span><span class="tag l1">第 1 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">下面哪一行是正确的<b>单行注释</b>？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1" value="A"><span class="mark"></span><span class="otxt">A. <code>// 这是注释</code></span></label>
+          <label class="opt"><input type="radio" name="q1" value="B"><span class="mark"></span><span class="otxt">B. <code># 这是注释</code></span></label>
+          <label class="opt"><input type="radio" name="q1" value="C"><span class="mark"></span><span class="otxt">C. <code>&lt;!-- 这是注释 --&gt;</code></span></label>
+          <label class="opt"><input type="radio" name="q1" value="D"><span class="mark"></span><span class="otxt">D. <code>/* 这是注释 */</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p><code>#</code> 是 Python 的单行注释符号，从 <code>#</code> 开始到这一行结束，内容都不会被执行。<code>//</code> 是 C/Java 的写法，<code>&lt;!-- --&gt;</code> 是 HTML 的，<code>/* */</code> 也是 C 系的，Python 都不认。</p>
+          <p><span class="key">注释是写给人看的，程序跑的时候会直接跳过。</span></p>
+        </div>
+      </li>
+
+      <li class="q" data-q="2" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">02</span><span class="tag l1">第 1 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">执行 <code>print("3 + 5")</code>，屏幕上显示的是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2" value="A"><span class="mark"></span><span class="otxt">A. <code>8</code></span></label>
+          <label class="opt"><input type="radio" name="q2" value="B"><span class="mark"></span><span class="otxt">B. <code>3 + 5</code></span></label>
+          <label class="opt"><input type="radio" name="q2" value="C"><span class="mark"></span><span class="otxt">C. <code>"3 + 5"</code>（连引号一起显示）</span></label>
+          <label class="opt"><input type="radio" name="q2" value="D"><span class="mark"></span><span class="otxt">D. 报错，不能这么写</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p>被引号包起来的就是<b>字符串</b>，引号里的内容会<b>原样输出</b>，Python 不会帮你去算。真想算加法，要写 <code>print(3 + 5)</code>，输出才是 <code>8</code>。</p>
+          <p><span class="key">引号一加，算式就变成了文字。</span>这是初学者最容易混的一处。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="3" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">03</span><span class="tag l1">第 1 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">下面哪个变量名是<b>合法</b>的？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3" value="A"><span class="mark"></span><span class="otxt">A. <code>2name</code></span></label>
+          <label class="opt"><input type="radio" name="q3" value="B"><span class="mark"></span><span class="otxt">B. <code>my-name</code></span></label>
+          <label class="opt"><input type="radio" name="q3" value="C"><span class="mark"></span><span class="otxt">C. <code>my_name</code></span></label>
+          <label class="opt"><input type="radio" name="q3" value="D"><span class="mark"></span><span class="otxt">D. <code>class</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>C</b></div>
+          <ul>
+            <li><b>A 错</b>：变量名不能用数字开头。</li>
+            <li><b>B 错</b>：变量名里不能有减号，Python 会把它当成「my 减 name」的减法运算。</li>
+            <li><b>D 错</b>：<code>class</code> 是 Python 的关键字（用来定义类），被系统占用了，不能拿来当变量名。</li>
+          </ul>
+          <p>变量名的规矩：<span class="key">字母或下划线开头，只能由字母、数字、下划线组成，不能是关键字，区分大小写。</span>多个单词推荐用下划线连起来，比如 <code>user_name</code>。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="4" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">04</span><span class="tag l1">第 1 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">执行 <code>print(type(3.14))</code>，输出结果是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q4" value="A"><span class="mark"></span><span class="otxt">A. <code>&lt;class 'int'&gt;</code></span></label>
+          <label class="opt"><input type="radio" name="q4" value="B"><span class="mark"></span><span class="otxt">B. <code>&lt;class 'float'&gt;</code></span></label>
+          <label class="opt"><input type="radio" name="q4" value="C"><span class="mark"></span><span class="otxt">C. <code>&lt;class 'str'&gt;</code></span></label>
+          <label class="opt"><input type="radio" name="q4" value="D"><span class="mark"></span><span class="otxt">D. <code>3.14</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p><code>type()</code> 是「看类型」的函数。带小数点的数字在 Python 里叫<b>浮点数 float</b>；不带小数点的整数叫 <b>int</b>；被引号包起来的文字叫 <b>str</b>（字符串）。</p>
+          <p><code>3.14</code> 有小数点，所以是 float。注意输出里带着 <code>&lt;class ...&gt;</code> 这个格式，它是 type() 的固定长相，不是报错。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="5" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">05</span><span class="tag l1">第 1 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">代码里写了 <code>import time</code> 之后，再写 <code>time.sleep(2)</code>，它的作用是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q5" value="A"><span class="mark"></span><span class="otxt">A. 让程序暂停 2 秒，再继续往下执行</span></label>
+          <label class="opt"><input type="radio" name="q5" value="B"><span class="mark"></span><span class="otxt">B. 让后面那段代码重复执行 2 次</span></label>
+          <label class="opt"><input type="radio" name="q5" value="C"><span class="mark"></span><span class="otxt">C. 把电脑的系统时间改成 2 点</span></label>
+          <label class="opt"><input type="radio" name="q5" value="D"><span class="mark"></span><span class="otxt">D. 在屏幕上输出数字 2</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p><code>time.sleep(秒数)</code> 就是「睡一会儿」——程序执行到这一行会<b>停下来等</b>，等够了再走下一行。括号里写几，就停几秒。</p>
+          <p>它不会重复执行代码（那是循环的活），也不会改系统时间，更不会输出任何东西。常用来做<b>倒计时、加载动画</b>，或者控制爬虫的请求节奏。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="6" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">06</span><span class="tag l2">第 2 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">执行 <code>name = input("请输入名字：")</code> 之后，变量 <code>name</code> 里存的数据类型是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q6" value="A"><span class="mark"></span><span class="otxt">A. 字符串 str</span></label>
+          <label class="opt"><input type="radio" name="q6" value="B"><span class="mark"></span><span class="otxt">B. 整数 int</span></label>
+          <label class="opt"><input type="radio" name="q6" value="C"><span class="mark"></span><span class="otxt">C. 浮点数 float</span></label>
+          <label class="opt"><input type="radio" name="q6" value="D"><span class="mark"></span><span class="otxt">D. 布尔值 bool</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p><b>不管用户输入的是什么，input() 拿回来的永远是字符串。</b>就算用户敲的是 <code>18</code>，拿到的也是文字 <code>"18"</code>，不是数字 18。</p>
+          <p>这一点直接决定了第 13 题：想拿它做加减，必须先 <code>int()</code> 转换，否则会报错。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="7" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">07</span><span class="tag l2">第 2 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">执行 <code>print(5 == 5)</code>，输出结果是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q7" value="A"><span class="mark"></span><span class="otxt">A. <code>True</code></span></label>
+          <label class="opt"><input type="radio" name="q7" value="B"><span class="mark"></span><span class="otxt">B. <code>False</code></span></label>
+          <label class="opt"><input type="radio" name="q7" value="C"><span class="mark"></span><span class="otxt">C. <code>5 = 5</code></span></label>
+          <label class="opt"><input type="radio" name="q7" value="D"><span class="mark"></span><span class="otxt">D. 报错，等号不能连用</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p><code>==</code> 是「判断是否相等」，它的结果只有两种：<b>True（真）</b> 或 <b>False（假）</b>。5 和 5 相等，所以是 True。</p>
+          <p><span class="key">= 是赋值（把右边装进左边），== 是比较（问两边是否相等）。</span>写错一个符号，程序的意思就完全变了。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="8" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">08</span><span class="tag l2">第 2 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">关于 <code>if … elif … else</code> 结构，说法<b>正确</b>的是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q8" value="A"><span class="mark"></span><span class="otxt">A. 三个分支会从上到下依次全部执行一遍</span></label>
+          <label class="opt"><input type="radio" name="q8" value="B"><span class="mark"></span><span class="otxt">B. 从上往下判断，只要有一个条件成立，执行完它的代码块就跳出整个结构</span></label>
+          <label class="opt"><input type="radio" name="q8" value="C"><span class="mark"></span><span class="otxt">C. <code>elif</code> 可以单独使用，前面不一定要有 <code>if</code></span></label>
+          <label class="opt"><input type="radio" name="q8" value="D"><span class="mark"></span><span class="otxt">D. <code>else</code> 后面必须再写一个条件</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p>多分支是「<b>多选一</b>」，不是「挨个跑一遍」。一旦某个条件成立、执行完它的代码块，后面所有分支都会被跳过。</p>
+          <ul>
+            <li><b>A 错</b>：那就变成三个都执行了，逻辑全乱。</li>
+            <li><b>C 错</b>：<code>elif</code> 必须是 <code>if</code> 的后续，不能打头。</li>
+            <li><b>D 错</b>：<code>else</code> 是「以上都不成立时」，它后面<b>不写条件</b>。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="q" data-q="9" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">09</span><span class="tag l3">第 3 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>for i in range(1, 5):</code> 这个循环，变量 <code>i</code> 会依次取到（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q9" value="A"><span class="mark"></span><span class="otxt">A. 1、2、3、4、5</span></label>
+          <label class="opt"><input type="radio" name="q9" value="B"><span class="mark"></span><span class="otxt">B. 1、2、3、4</span></label>
+          <label class="opt"><input type="radio" name="q9" value="C"><span class="mark"></span><span class="otxt">C. 0、1、2、3、4</span></label>
+          <label class="opt"><input type="radio" name="q9" value="D"><span class="mark"></span><span class="otxt">D. 5 个随机数</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p><code>range(起始, 结束)</code> 的口诀是<span class="key">「含头不含尾」</span>——包含起始值，<b>不包含</b>结束值。所以 <code>range(1, 5)</code> 是 1、2、3、4 共 4 个数，5 取不到。</p>
+          <p>想取到 5 就得写 <code>range(1, 6)</code>。<code>range(5)</code> 是另一种写法，等价于 <code>range(0, 5)</code>，从 0 开始取到 4。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="10" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">10</span><span class="tag l3">第 3 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>break</code> 和 <code>continue</code> 的区别是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q10" value="A"><span class="mark"></span><span class="otxt">A. 没有区别，随便用哪个都行</span></label>
+          <label class="opt"><input type="radio" name="q10" value="B"><span class="mark"></span><span class="otxt">B. <code>break</code> 直接结束整个循环，<code>continue</code> 只跳过本次、继续下一轮</span></label>
+          <label class="opt"><input type="radio" name="q10" value="C"><span class="mark"></span><span class="otxt">C. <code>break</code> 只跳过本次，<code>continue</code> 结束整个循环</span></label>
+          <label class="opt"><input type="radio" name="q10" value="D"><span class="mark"></span><span class="otxt">D. 两个都只能写在 <code>if</code> 里面</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p><b>break = 掀桌子走人</b>，循环立刻结束，后面的轮次一次都不再执行。<br>
+          <b>continue = 这一轮跳过</b>，回到循环开头继续下一轮。</p>
+          <p>第 26 题就是 <code>continue</code> 的典型用法：遇到 3 就跳过，3 不加进总和。</p>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- ================= 二、判断题 ================= -->
+    <h2>二、判断题<span class="sub-h">第 11—16 题 · 每题 2 分 · 共 12 分</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="11" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">11</span><span class="tag l1">第 1 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">Python 里可以用三个单引号 <code>'''</code> 把一段内容包起来，当作多行注释使用。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q11" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q11" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>√</b></div>
+          <p>Python 没有专门的「多行注释」语法，但可以把一段文字用三个单引号包成<b>字符串</b>。这段字符串没有赋给任何变量、也没被使用，程序执行时等于什么都没做，效果就跟注释一样。</p>
+          <p>所以 <code>#</code> 是正规的单行注释，<code>'''</code> 是多行的实际写法。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="12" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">12</span><span class="tag l1">第 1 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">在 Python 里创建变量，必须先声明它的类型，比如写成 <code>int a = 5</code>。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q12" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q12" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>×</b></div>
+          <p>Python 是<b>动态类型</b>语言，变量不用提前声明类型，直接写 <code>a = 5</code> 就行，Python 自己会根据右边的值推断出这是整数。</p>
+          <p><code>int a = 5</code> 是 C、Java 那些语言的写法，在 Python 里会直接报语法错误。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="13" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">13</span><span class="tag l2">第 2 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>input()</code> 收到的是字符串，所以 <code>age = input()</code> 之后直接写 <code>age + 1</code> 会报错。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q13" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q13" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>√</b></div>
+          <p><code>input()</code> 拿回来的是字符串，字符串和整数不能直接相加，会报 <code>TypeError</code>。</p>
+          <p>正确写法是先转换：<code>age = int(input())</code>，或者 <code>age = int(age)</code> 之后再 <code>age + 1</code>。<span class="key">这是第 2 课最容易踩的坑。</span></p>
+        </div>
+      </li>
+
+      <li class="q" data-q="14" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">14</span><span class="tag l2">第 2 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">想判断两个值是否相等，写成 <code>if a = b:</code> 也是可以的。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q14" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q14" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>×</b></div>
+          <p><code>=</code> 是<b>赋值</b>，把右边的值装进左边的变量；<code>==</code> 才是<b>比较</b>，问两边相不相等。</p>
+          <p><code>if a = b:</code> 会直接报语法错误，因为 if 后面要的是一个「判断结果」，而不是「赋值动作」。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="15" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">15</span><span class="tag l3">第 3 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>range(5)</code> 会生成 0、1、2、3、4 这五个数字。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q15" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q15" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>√</b></div>
+          <p>只写一个数字时，<code>range(5)</code> 等价于 <code>range(0, 5)</code>：<b>从 0 开始，到 5 之前结束</b>，正好 5 个数。</p>
+          <p>很多人会误以为是从 1 数到 5，或者包含 5——记住「<span class="key">起始默认是 0，结束值取不到</span>」这两条就不会错。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="16" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">16</span><span class="tag l3">第 3 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>continue</code> 执行之后，整个循环就结束了。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q16" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q16" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>×</b></div>
+          <p><code>continue</code> 只是<b>跳过本次循环剩下的代码</b>，然后回到循环开头，继续下一轮。整个循环结束是 <code>break</code> 干的活。</p>
+          <p>一句话区分：<span class="key">break 结束循环，continue 结束这一轮。</span></p>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- ================= 三、填空题 ================= -->
+    <h2>三、填空题<span class="sub-h">第 17—22 题 · 每题 2 分 · 共 12 分</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="17" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">17</span><span class="tag l1">第 1 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">Python 里写单行注释，要在内容前面加一个
+          <input class="blank" aria-label="第17题答案"> 符号。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>#</b></div>
+          <p>井号 <code>#</code> 后面的内容，Python 执行时整行跳过。<code>#</code> 也可以写在代码行末，比如 <code>x = 5  # 定义变量</code>，这叫行尾注释。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="18" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">18</span><span class="tag l1">第 1 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">想知道一个变量里存的是什么类型，可以用
+          <input class="blank" aria-label="第18题答案"> 函数。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>type</b></div>
+          <p>用法：<code>print(type(变量名))</code>。返回值形如 <code>&lt;class 'int'&gt;</code>、<code>&lt;class 'str'&gt;</code>。</p>
+          <p>写 <code>type()</code> 或 <code>type</code> 都算对，但正式写法要带括号。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="19" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">19</span><span class="tag l1">第 1 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">想让程序停顿 3 秒，应该写 <code>time.sleep(</code><input class="blank" aria-label="第19题答案"><code>)</code>。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>3</b></div>
+          <p>括号里的数字就是停的<b>秒数</b>。写 <code>time.sleep(3)</code> 就停 3 秒，写 <code>time.sleep(0.5)</code> 就停半秒。</p>
+          <p>前提是文件开头已经写了 <code>import time</code>，否则会报 <code>NameError</code>。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="20" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">20</span><span class="tag l2">第 2 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">判断两个值是否相等，要用
+          <input class="blank" aria-label="第20题答案"> 运算符。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>==</b>（两个等号）</div>
+          <p>一个等号 <code>=</code> 是赋值，两个等号 <code>==</code> 才是比较。<code>print(5 == 5)</code> 输出 <code>True</code>。</p>
+          <p>另外 <code>!=</code> 是「不相等」，<code>&gt;=</code> 是「大于等于」，<code>&lt;=</code> 是「小于等于」。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="21" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">21</span><span class="tag l3">第 3 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">想立刻跳出整个循环、不再执行后面的轮次，要用
+          <input class="blank" aria-label="第21题答案"> 语句。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>break</b></div>
+          <p><code>break</code> 一执行，循环当场结束，程序接着运行循环后面的代码。</p>
+          <p>拼夕夕提现模拟器里，"凑够 100 元就停" 用的就是它。注意别和 <code>continue</code>（只跳过本轮）搞混。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="22" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">22</span><span class="tag l3">第 3 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>range(2, 8)</code> 会生成 2、3、4、5、6、
+          <input class="blank" aria-label="第22题答案"> 这一串数字。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>7</b></div>
+          <p>从 2 开始，到 8 <b>之前</b>结束，所以最后一个是 7，8 本身取不到。</p>
+          <p>一共几个数？用「结束减起始」算：8 − 2 = 6 个，即 2、3、4、5、6、7。</p>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- ================= 四、代码阅读题 ================= -->
+    <h2>四、代码阅读题<span class="sub-h">第 23—26 题 · 每题 5 分 · 共 20 分 · 写出运行结果</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="23" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">23</span><span class="tag l1">第 1 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果（整行照抄，注意空格）</div>
+        <pre class="code">name = "小明"
+age = 12
+print(name, "今年", age, "岁")</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>小明 今年 12 岁</b></div>
+          <pre class="out">小明 今年 12 岁</pre>
+          <p><code>print()</code> 里用逗号隔开多个内容时，它们会依次输出，并且<b>中间自动加一个空格</b>。所以是「小明␣今年␣12␣岁」。</p>
+          <p>注意是 <code>print(name, ...)</code>，<code>name</code> 没加引号，所以输出的是变量里存的「小明」，不是「name」这三个字母。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="24" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">24</span><span class="tag l2">第 2 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果</div>
+        <pre class="code">score = 75
+
+if score &gt;= 80:
+    print("优秀")
+elif score &gt;= 60:
+    print("及格")
+else:
+    print("不及格")</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>及格</b></div>
+          <p>score = 75。第一个条件 <code>75 &gt;= 80</code> 不成立，往下走；第二个条件 <code>75 &gt;= 60</code> 成立，输出「及格」，然后<b>整个 if 结构结束</b>，else 不再执行。</p>
+          <p>这就是第 8 题考的那个「多选一」：一旦命中一个分支，后面的全部跳过。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="25" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">25</span><span class="tag l3">第 3 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果</div>
+        <pre class="code">total = 0
+for i in range(1, 6):
+    total += i
+print(total)</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>15</b></div>
+          <p><code>range(1, 6)</code> 取 1、2、3、4、5，依次累加到 total：</p>
+          <ul>
+            <li>total = 0 + 1 = 1</li>
+            <li>total = 1 + 2 = 3</li>
+            <li>total = 3 + 3 = 6</li>
+            <li>total = 6 + 4 = 10</li>
+            <li>total = 10 + 5 = <b>15</b></li>
+          </ul>
+          <p><code>total += i</code> 就是 <code>total = total + i</code> 的简写。注意 <code>print(total)</code> 写在<b>循环外面</b>（没缩进），所以只在最后输出一次 15，不是每轮都打印。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="26" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">26</span><span class="tag l3">第 3 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果</div>
+        <pre class="code">total = 0
+for i in range(1, 6):
+    if i == 3:
+        continue
+    total += i
+print(total)</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>12</b></div>
+          <p>i 取 1、2、3、4、5。当 i 等于 3 时，<code>continue</code> 让这一轮<b>提前结束</b>，直接跳过下面的 <code>total += i</code>，所以 <b>3 没有加进去</b>。</p>
+          <p>实际累加的是 1 + 2 + 4 + 5 = <b>12</b>。（如果把这行换成 <code>break</code>，结果会是 3。）</p>
+          <p><span class="key">continue 跳的是「这一轮剩下的代码」，不是「这一次的加号」。</span>很多同学会以为 3 被加了一次又被减掉，其实它压根没进过 total。</p>
+        </div>
+      </li>
+
+    </ol>
+
+
+  </div>
+</div>
+
+<script src="secure.js"></script>
+<script src="exam.js"></script>
+
+
+</body>
+</html>

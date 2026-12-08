@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 基础阶段测试卷 · 第 4—6 课（可提交版）</title>
+<link rel="stylesheet" href="exam-p2.css">
+</head>
+<body data-paper="p2">
+
+<div class="shell">
+
+  <div class="toolbar">
+    <div class="tb-left" id="tbLeft">填完点右侧<b>提交试卷</b>，系统自动判分并展开解析</div>
+    <div class="tb-right">
+      <button class="btn-main" id="btnSubmit" type="button">提交试卷 · 查看解析</button>
+      <button class="btn-ghost" id="btnReset" type="button">重新作答</button>
+      <button class="btn-ghost" id="btnPrint" type="button">打印 / 保存 PDF</button>
+      <button class="btn-ghost" id="btnExport" type="button">导出成绩单</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="rhead">
+      <div class="rbig"><b id="scoreNum">0</b><span id="scoreDen">/ 74</span></div>
+      <div class="rmeta">
+        <div class="rgrade" id="rgrade"></div>
+        <div class="rdetail" id="rdetail"></div>
+      </div>
+    </div>
+    <ul class="rlist" id="rlist"></ul>
+    <p class="rnote" id="rnote"></p>
+  </div>
+
+  <div class="paper">
+
+    <div class="head">
+      <div class="kicker">Python 零基础入门 · 第 4—6 课</div>
+      <h1>Python 基础阶段测试卷</h1>
+      <div class="meta">
+        <span>满分 <b>74</b> 分</span>
+        <span>共 <b>26</b> 题</span>
+        <span>建议用时 <b>45</b> 分钟</span>
+        <span>全部自动判分 · 编程大题在云编程教室完成</span>
+      </div>
+      <div class="info-bar">
+        <span>班级 <input type="text" id="fClass" placeholder=""></span>
+        <span>姓名 <input type="text" id="fName" placeholder=""></span>
+        <span>学号 <input type="text" id="fNo" placeholder=""></span>
+      </div>
+    </div>
+
+    <div class="scope">
+      <p><b>第 4 课 · 盲盒抽卡系统</b>　字典的定义与键值对、增删改查、<code>get()</code>、<code>items()</code> 遍历、列表套字典、<code>random.random()</code> 概率、<code>with open</code> 保存</p>
+      <p><b>第 5 课 · 抽卡进阶函数版</b>　<code>def</code> 定义与调用、形参与实参、<code>return</code> 返回值、多函数协作</p>
+      <p><b>第 6 课 · 地球 online 人生重启</b>　属性字典、多阶段模拟、随机事件、多分支结局、综合运用</p>
+      <p>说明：单选题、判断题、填空题、代码阅读题由系统自动判分（共 74 分）。<b>编程大题</b>不在本卷作答——提交本卷后，老师 9 会通知你前往<b>云编程教室</b>完成编程大题。</p>
+    </div>
+
+    <!-- ================= 一、单选题 ================= -->
+    <h2>一、单选题<span class="sub-h">第 1—10 题 · 每题 3 分 · 共 30 分</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="1" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">01</span><span class="tag l4">第 4 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">下面哪一行是<b>正确</b>的字典定义？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1" value="A"><span class="mark"></span><span class="otxt">A. <code>card = {"name": "SSR", "weight": 1}</code></span></label>
+          <label class="opt"><input type="radio" name="q1" value="B"><span class="mark"></span><span class="otxt">B. <code>card = ["name": "SSR", "weight": 1]</code></span></label>
+          <label class="opt"><input type="radio" name="q1" value="C"><span class="mark"></span><span class="otxt">C. <code>card = ("name": "SSR", "weight": 1)</code></span></label>
+          <label class="opt"><input type="radio" name="q1" value="D"><span class="mark"></span><span class="otxt">D. <code>card = {"name" = "SSR", "weight" = 1}</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p>字典用一对<b>花括号</b> <code>{}</code> 定义，里面是「键: 值」的键值对，键和值之间用<b>冒号</b>，多个键值对之间用<b>逗号</b>。</p>
+          <ul>
+            <li><b>B 错</b>：方括号 <code>[]</code> 是列表，列表里不能写「键: 值」这种结构。</li>
+            <li><b>C 错</b>：圆括号 <code>()</code> 是元组，同样不认键值对。</li>
+            <li><b>D 错</b>：键值对里用的是冒号 <code>:</code>，不是等号 <code>=</code>。</li>
+          </ul>
+          <p><span class="key">记住这个长相：{"键": 值, "键": 值}</span>——花括号、冒号、逗号，三样缺一不可。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="2" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">02</span><span class="tag l4">第 4 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">已知 <code>d = {"hp": 100, "mp": 50}</code>，执行 <code>print(d["hp"])</code> 输出的是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2" value="A"><span class="mark"></span><span class="otxt">A. <code>100</code></span></label>
+          <label class="opt"><input type="radio" name="q2" value="B"><span class="mark"></span><span class="otxt">B. <code>hp</code></span></label>
+          <label class="opt"><input type="radio" name="q2" value="C"><span class="mark"></span><span class="otxt">C. <code>"hp"</code>（连引号一起）</span></label>
+          <label class="opt"><input type="radio" name="q2" value="D"><span class="mark"></span><span class="otxt">D. <code>{"hp": 100}</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p><code>d["hp"]</code> 的意思就是「把 <code>hp</code> 这个键对应的值取出来」，取到的是 <b>100</b>。</p>
+          <p>注意中括号里写的是<b>键</b>，不是位置编号。<span class="key">字典靠键取值，不靠下标顺序</span>——这是它和列表最大的区别。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="3" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">03</span><span class="tag l4">第 4 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">已知 <code>d = {"hp": 100}</code>，执行 <code>print(d.get("atk", 0))</code> 输出的是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3" value="A"><span class="mark"></span><span class="otxt">A. 报错 <code>KeyError</code></span></label>
+          <label class="opt"><input type="radio" name="q3" value="B"><span class="mark"></span><span class="otxt">B. <code>None</code></span></label>
+          <label class="opt"><input type="radio" name="q3" value="C"><span class="mark"></span><span class="otxt">C. <code>0</code></span></label>
+          <label class="opt"><input type="radio" name="q3" value="D"><span class="mark"></span><span class="otxt">D. <code>atk</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>C</b></div>
+          <p><code>d</code> 里没有 <code>atk</code> 这个键。</p>
+          <ul>
+            <li>如果写 <code>d["atk"]</code>，会直接报 <b>KeyError</b>（A 描述的是这种写法）。</li>
+            <li>写 <code>d.get("atk", 0)</code>，找不到就<b>返回你给的默认值 0</b>，不会报错。</li>
+          </ul>
+          <p>第二个参数不写时（<code>d.get("atk")</code>）才返回 <code>None</code>。<span class="key">get() 的第二个参数就是"找不到时用什么顶上"。</span>抽卡统计里写 <code>count.get(name, 0) + 1</code>，用的就是这个特性。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="4" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">04</span><span class="tag l4">第 4 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">已经有一个字典 <code>d = {"hp": 100}</code>，想给它<b>新增</b>一个 <code>mp</code> 键、值是 50，应该写（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q4" value="A"><span class="mark"></span><span class="otxt">A. <code>d["mp"] = 50</code></span></label>
+          <label class="opt"><input type="radio" name="q4" value="B"><span class="mark"></span><span class="otxt">B. <code>d.append("mp", 50)</code></span></label>
+          <label class="opt"><input type="radio" name="q4" value="C"><span class="mark"></span><span class="otxt">C. <code>d.add("mp", 50)</code></span></label>
+          <label class="opt"><input type="radio" name="q4" value="D"><span class="mark"></span><span class="otxt">D. <code>d + {"mp": 50}</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p>字典的「增」和「改」是<b>同一个写法</b>：<code>d[键] = 值</code>。</p>
+          <ul>
+            <li>键<b>不存在</b> → 新增一个键值对；</li>
+            <li>键<b>已存在</b> → 用新值覆盖旧值，也就是修改。</li>
+          </ul>
+          <p><b>B 错</b>：<code>append</code> 是列表的方法，字典没有。<b>C 错</b>：字典没有 <code>add</code>（集合才有）。<b>D 错</b>：两个字典不能直接用 <code>+</code> 拼。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="5" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">05</span><span class="tag l4">第 4 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">遍历字典时，想<b>同时拿到键和值</b>，应该用（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q5" value="A"><span class="mark"></span><span class="otxt">A. <code>d.keys()</code></span></label>
+          <label class="opt"><input type="radio" name="q5" value="B"><span class="mark"></span><span class="otxt">B. <code>d.values()</code></span></label>
+          <label class="opt"><input type="radio" name="q5" value="C"><span class="mark"></span><span class="otxt">C. <code>d.items()</code></span></label>
+          <label class="opt"><input type="radio" name="q5" value="D"><span class="mark"></span><span class="otxt">D. <code>d.list()</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>C</b></div>
+          <p>三个方法的分工：</p>
+          <ul>
+            <li><code>d.keys()</code>　只拿<b>键</b></li>
+            <li><code>d.values()</code>　只拿<b>值</b></li>
+            <li><code>d.items()</code>　一次拿<b>键和值</b>，配合 <code>for k, v in d.items():</code> 用</li>
+          </ul>
+          <p><b>D 错</b>：字典没有 <code>list()</code> 这个方法。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="6" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">06</span><span class="tag l4">第 4 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">已知 <code>cards = [{"name": "SSR"}, {"name": "R"}]</code>，想取出<b>第一张卡的名字</b>，写法是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q6" value="A"><span class="mark"></span><span class="otxt">A. <code>cards["name"]</code></span></label>
+          <label class="opt"><input type="radio" name="q6" value="B"><span class="mark"></span><span class="otxt">B. <code>cards[0]["name"]</code></span></label>
+          <label class="opt"><input type="radio" name="q6" value="C"><span class="mark"></span><span class="otxt">C. <code>cards.name[0]</code></span></label>
+          <label class="opt"><input type="radio" name="q6" value="D"><span class="mark"></span><span class="otxt">D. <code>cards["name"][0]</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p>要<b>从左往右一层一层剥</b>：</p>
+          <ul>
+            <li><code>cards</code> 是一个<b>列表</b> → 先用数字下标取元素：<code>cards[0]</code> 得到第一个字典 <code>{"name": "SSR"}</code>；</li>
+            <li>这个字典再按<b>键</b>取值：<code>["name"]</code> 得到 <code>"SSR"</code>。</li>
+          </ul>
+          <p><b>A 错</b>：列表不能用字符串键。<b>C 错</b>：列表没有 <code>.name</code> 这种属性写法。<b>D 错</b>：顺序反了，先按键取会报错。</p>
+          <p><span class="key">列表套字典：先下标、后键名。</span></p>
+        </div>
+      </li>
+
+      <li class="q" data-q="7" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">07</span><span class="tag l4">第 4 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>random.random()</code> 生成的数，范围是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q7" value="A"><span class="mark"></span><span class="otxt">A. 0 到 1 之间的小数（含 0，不含 1）</span></label>
+          <label class="opt"><input type="radio" name="q7" value="B"><span class="mark"></span><span class="otxt">B. 1 到 100 之间的整数</span></label>
+          <label class="opt"><input type="radio" name="q7" value="C"><span class="mark"></span><span class="otxt">C. 不是 0 就是 1</span></label>
+          <label class="opt"><input type="radio" name="q7" value="D"><span class="mark"></span><span class="otxt">D. 任意大小的整数</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p><code>random.random()</code> 返回 <code>[0.0, 1.0)</code> 区间的一个小数，比如 <code>0.3748...</code>。</p>
+          <p>正因为范围固定在 0~1，它特别适合做<b>概率判断</b>：</p>
+          <pre class="code">if random.random() &lt; 0.01:   # 约 1% 的概率
+    print("恭喜抽中 SSR")</pre>
+          <p><span class="key">"概率 p" 就写成 "随机数小于 p"。</span>想调 10% 就把 0.01 改成 0.1。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="8" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">08</span><span class="tag l5">第 5 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">下面哪个是<b>正确</b>的函数定义？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q8" value="A"><span class="mark"></span><span class="otxt">A. <code>def draw_card():</code></span></label>
+          <label class="opt"><input type="radio" name="q8" value="B"><span class="mark"></span><span class="otxt">B. <code>function draw_card():</code></span></label>
+          <label class="opt"><input type="radio" name="q8" value="C"><span class="mark"></span><span class="otxt">C. <code>def draw_card</code>（后面不加冒号）</span></label>
+          <label class="opt"><input type="radio" name="q8" value="D"><span class="mark"></span><span class="otxt">D. <code>def draw_card[]:</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p>Python 定义函数的固定格式：<code>def 函数名(参数):</code>，<b>末尾的冒号不能少</b>，下一行开始要缩进。</p>
+          <ul>
+            <li><b>B 错</b>：<code>function</code> 是 JavaScript 的关键字，Python 用的是 <code>def</code>。</li>
+            <li><b>C 错</b>：少了冒号，会报语法错误。</li>
+            <li><b>D 错</b>：参数要用圆括号，不是方括号。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="q" data-q="9" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">09</span><span class="tag l5">第 5 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">函数执行到 <code>return</code> 之后，接下来会发生什么？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q9" value="A"><span class="mark"></span><span class="otxt">A. 继续把函数里剩下的代码执行完</span></label>
+          <label class="opt"><input type="radio" name="q9" value="B"><span class="mark"></span><span class="otxt">B. 函数立刻结束，剩下的代码不再执行</span></label>
+          <label class="opt"><input type="radio" name="q9" value="C"><span class="mark"></span><span class="otxt">C. 程序报错</span></label>
+          <label class="opt"><input type="radio" name="q9" value="D"><span class="mark"></span><span class="otxt">D. 从函数开头重新执行一遍</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>B</b></div>
+          <p><code>return</code> 有两个作用：<b>把值交回去</b>，同时<b>立刻结束函数</b>。写在它后面的代码永远不会被执行到。</p>
+          <p>第 26 题就是这个考点：<code>return</code> 后面那行 <code>print</code> 是"死代码"，一行都不会输出。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="10" data-type="single" data-score="3">
+        <div class="qhead"><span class="qnum">10</span><span class="tag l6">第 6 课</span><span class="pt">3 分</span><span class="qflag"></span></div>
+        <div class="stem">人生模拟中用字典存属性：<code>player = {"健康": 80, "智力": 60}</code>。现在要让健康加 10，正确写法是（　　）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q10" value="A"><span class="mark"></span><span class="otxt">A. <code>player["健康"] += 10</code></span></label>
+          <label class="opt"><input type="radio" name="q10" value="B"><span class="mark"></span><span class="otxt">B. <code>player.健康 += 10</code></span></label>
+          <label class="opt"><input type="radio" name="q10" value="C"><span class="mark"></span><span class="otxt">C. <code>player += {"健康": 10}</code></span></label>
+          <label class="opt"><input type="radio" name="q10" value="D"><span class="mark"></span><span class="otxt">D. <code>player.append("健康", 10)</code></span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>A</b></div>
+          <p><code>player["健康"] += 10</code> 等价于 <code>player["健康"] = player["健康"] + 10</code>，把 80 改成 90。</p>
+          <ul>
+            <li><b>B 错</b>：字典用中括号取键，不能写成 <code>.健康</code> 这种属性形式。</li>
+            <li><b>C 错</b>：两个字典不能直接 <code>+</code>，而且这样是"替换"不是"累加"。</li>
+            <li><b>D 错</b>：<code>append</code> 是列表的方法。</li>
+          </ul>
+          <p><span class="key">属性系统里"加属性"靠字典的 <code>[键] += 值</code>，这条会一直用到第 6 课结束。</span></p>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- ================= 二、判断题 ================= -->
+    <h2>二、判断题<span class="sub-h">第 11—16 题 · 每题 2 分 · 共 12 分</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="11" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">11</span><span class="tag l4">第 4 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem"><code>d = {}</code> 创建的是一个空字典，之后可以用 <code>d["name"] = "小明"</code> 往里添加内容。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q11" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q11" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>√</b></div>
+          <p><code>{}</code> 是空字典（注意：<b>不是</b>空集合，空集合要写 <code>set()</code>）。往空字典里加内容就是 <code>d[新键] = 值</code>。</p>
+          <p>第 4 课做抽卡统计时，先建 <code>count = {}</code>，抽到卡再往里累加，就是这么用的。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="12" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">12</span><span class="tag l4">第 4 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">字典和列表一样，可以用 <code>d[0]</code> 这种数字下标按顺序取值，第一个元素就是 <code>d[0]</code>。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q12" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q12" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>×</b></div>
+          <p>字典是<b>无序</b>的键值对集合，<b>没有"第几个"的概念</b>，靠<b>键</b>取值，不靠位置。</p>
+          <p><code>d[0]</code> 只有在字典里真的存在一个叫 <code>0</code> 的键时才有效，否则报 KeyError。这跟列表按下标取元素完全是两回事。<span class="key">列表看位置，字典看键名。</span></p>
+        </div>
+      </li>
+
+      <li class="q" data-q="13" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">13</span><span class="tag l4">第 4 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">列表里存多个字典时，每个字典的键必须完全一样，否则程序会报错。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q13" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q13" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>×</b></div>
+          <p>列表里的每个字典都是<b>各自独立</b>的，键可以不一样，比如：</p>
+          <pre class="code">cards = [
+    {"name": "SSR", "weight": 1},
+    {"name": "R",   "weight": 90, "note": "保底卡"}
+]</pre>
+          <p>这完全合法。造成的后果不是报错，而是<b>你按某个键去取时可能取不到</b>——所以遍历时用 <code>c.get("note", "无")</code> 比 <code>c["note"]</code> 更稳。</p>
+          <p><span class="key">不报错 ≠ 没问题：键不一致时，取值的写法要更小心。</span></p>
+        </div>
+      </li>
+
+      <li class="q" data-q="14" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">14</span><span class="tag l5">第 5 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">函数里一旦执行到 <code>return</code>，函数就结束了，写在 <code>return</code> 后面的代码不会再执行。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q14" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q14" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>√</b></div>
+          <p><code>return</code> 是函数的「出口」：交出结果 + 立刻收工。它后面的代码属于<b>不可达代码</b>，写得再对也永远不执行。</p>
+          <p>所以写多分支函数时，每个分支各自 <code>return</code> 就行，不用再在末尾补一个 <code>return</code> 兜底——但末尾留一个兜底 <code>return</code> 是好习惯，可以防止某个分支漏写导致返回 <code>None</code>。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="15" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">15</span><span class="tag l5">第 5 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">定义了带参数的函数后，调用时括号里写几个参数都行，多一个少一个都没关系。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q15" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q15" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>×</b></div>
+          <p>调用时传的<b>实参个数必须和形参对上</b>，少了会报 <code>TypeError: missing required positional argument</code>，多了同样报错。</p>
+          <p>唯一的例外是<b>默认参数</b>：<code>def draw(n=1):</code> 这种写了默认值的参数，调用时可以省略。所以 <code>draw()</code> 和 <code>draw(10)</code> 都能用，但 <code>def draw(n):</code> 就必须传。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="16" data-type="judge" data-score="2">
+        <div class="qhead"><span class="qnum">16</span><span class="tag l5">第 5 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">函数里没有写 <code>return</code> 语句时，调用这个函数得到的结果是 <code>None</code>。</div>
+        <div class="opts judge">
+          <label class="opt"><input type="radio" name="q16" value="T"><span class="mark"></span><span class="otxt">√ 正确</span></label>
+          <label class="opt"><input type="radio" name="q16" value="F"><span class="mark"></span><span class="otxt">× 错误</span></label>
+        </div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>√</b></div>
+          <p>Python 里所有函数都有返回值。没写 <code>return</code>（或者只写了 <code>return</code> 没带值），默认返回 <b><code>None</code></b>，表示"没有结果"。</p>
+          <p>这也是为什么打印一个只做事的函数调用结果，会看到 <code>None</code>：</p>
+          <pre class="code">def say_hi():
+    print("你好")
+
+print(say_hi())   # 先输出"你好"，再输出 None</pre>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- ================= 三、填空题 ================= -->
+    <h2>三、填空题<span class="sub-h">第 17—22 题 · 每题 2 分 · 共 12 分</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="17" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">17</span><span class="tag l4">第 4 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">Python 里定义字典，要用一对
+          <input class="blank" aria-label="第17题答案"> 把键值对包起来。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>{ }</b>（花括号 / 大括号）</div>
+          <p>空字典写 <code>{}</code>，有内容写 <code>{"hp": 100}</code>。</p>
+          <p>三种括号别混：<code>[]</code> 列表、<code>()</code> 元组、<code>{}</code> 字典。看到花括号里带冒号，就是字典。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="18" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">18</span><span class="tag l4">第 4 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">已知 <code>d = {"hp": 100, "mp": 50}</code>，想取出 100，应该写 <code>d[</code><input class="blank" aria-label="第18题答案"><code>]</code>。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>"hp"</b>（键名叫 hp）</div>
+          <p>中括号里放的是<b>键</b>，写 <code>d["hp"]</code> 取出 100。写 <code>d[0]</code> 会报错，因为字典里没有叫 <code>0</code> 的键。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="19" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">19</span><span class="tag l4">第 4 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">想同时遍历字典的键和值，写 <code>for k, v in d.</code><input class="blank" aria-label="第19题答案"><code>():</code>。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>items</b></div>
+          <p><code>d.items()</code> 会把字典变成一组组「(键, 值)」，所以能用两个变量 <code>k, v</code> 同时接住。</p>
+          <p>对照记忆：<code>keys()</code> 只有键、<code>values()</code> 只有值、<code>items()</code> 键值都有。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="20" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">20</span><span class="tag l5">第 5 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">在 Python 里定义函数，要用
+          <input class="blank" aria-label="第20题答案"> 关键字开头。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>def</b></div>
+          <p>完整格式：<code>def 函数名(参数):</code>，末尾冒号不能少，函数体要缩进。</p>
+          <p><code>def</code> 是 define（定义）的缩写。注意别写成 <code>function</code>，那是别的语言。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="21" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">21</span><span class="tag l5">第 5 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">函数想把计算结果交回给调用它的地方，要用
+          <input class="blank" aria-label="第21题答案"> 语句。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>return</b></div>
+          <p><code>return</code> 做两件事：把值交回去 + 立刻结束函数。</p>
+          <p>只有 <code>print</code> 没有 <code>return</code> 的函数，屏幕上能看到结果，但<b>调用处拿不到值</b>（拿到的是 <code>None</code>）。<span class="key">print 是给人看的，return 是给程序用的。</span></p>
+        </div>
+      </li>
+
+      <li class="q" data-q="22" data-type="blank" data-score="2">
+        <div class="qhead"><span class="qnum">22</span><span class="tag l4">第 4 课</span><span class="pt">2 分</span><span class="qflag"></span></div>
+        <div class="stem">把字典存进文件时，常用 <code>json.</code><input class="blank" aria-label="第22题答案"><code>(数据, f, ensure_ascii=False)</code> 写入。</div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>dump</b></div>
+          <p><code>json.dump()</code> 把 Python 的字典 / 列表转成 JSON 文本写进文件；<code>json.load()</code> 反过来，把文件里的 JSON 读回成字典。</p>
+          <p><code>ensure_ascii=False</code> 的作用是<b>让中文按中文写进去</b>，否则会变成 <code>\u4f60\u597d</code> 这样的转义码，人能读但很难看。</p>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- ================= 四、代码阅读题 ================= -->
+    <h2>四、代码阅读题<span class="sub-h">第 23—26 题 · 每题 5 分 · 共 20 分 · 写出运行结果</span></h2>
+
+    <ol class="q">
+
+      <li class="q" data-q="23" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">23</span><span class="tag l4">第 4 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果</div>
+        <pre class="code">d = {"hp": 100, "mp": 50}
+d["hp"] = d["hp"] - 30
+d["atk"] = 20
+print(d["hp"], len(d))</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>70 3</b></div>
+          <pre class="out">70 3</pre>
+          <ul>
+            <li><code>d["hp"] = d["hp"] - 30</code>：键已存在，是<b>修改</b>，100 变成 70。</li>
+            <li><code>d["atk"] = 20</code>：键不存在，是<b>新增</b>，字典多了一对。</li>
+            <li><code>len(d)</code> 数的是<b>键值对的个数</b>：hp、mp、atk 共 <b>3</b> 对。</li>
+          </ul>
+          <p><span class="key">同一个写法 <code>d[键] = 值</code>，键在就改、键不在就加。</span>这一题两件事都考到了。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="24" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">24</span><span class="tag l4">第 4 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果</div>
+        <pre class="code">pool = [
+    {"name": "SSR", "num": 1},
+    {"name": "SR",  "num": 9},
+    {"name": "R",   "num": 90}
+]
+
+total = 0
+for card in pool:
+    total += card["num"]
+print(total)</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>100</b></div>
+          <p><code>pool</code> 是列表，里面每个元素是一个字典。<code>for card in pool</code> 每一轮 <code>card</code> 就是一个字典，<code>card["num"]</code> 取出它的 <code>num</code> 值。</p>
+          <p>依次累加 1 + 9 + 90 = <b>100</b>。这正好是三种卡权重的总和，也就是「总权重」，抽卡时可以用它算百分比。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="25" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">25</span><span class="tag l5">第 5 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果</div>
+        <pre class="code">def add_bonus(hp, bonus=10):
+    return hp + bonus
+
+print(add_bonus(100), add_bonus(100, 30))</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>110 120</b></div>
+          <pre class="out">110 120</pre>
+          <ul>
+            <li><code>add_bonus(100)</code>：只传了一个实参，<code>bonus</code> 用默认值 10，返回 100 + 10 = <b>110</b>。</li>
+            <li><code>add_bonus(100, 30)</code>：传了两个，<code>bonus</code> 被 30 覆盖，返回 100 + 30 = <b>120</b>。</li>
+          </ul>
+          <p><span class="key">默认参数：不传就用默认值，传了就用传进来的值。</span>两个 print 之间用逗号隔开，所以输出在同一行、中间一个空格。</p>
+        </div>
+      </li>
+
+      <li class="q" data-q="26" data-type="read" data-score="5">
+        <div class="qhead"><span class="qnum">26</span><span class="tag l5">第 5 课</span><span class="pt">5 分</span><span class="qflag"></span></div>
+        <div class="stem">写出下面代码的输出结果</div>
+        <pre class="code">def check(n):
+    if n &gt; 0:
+        return "正数"
+        print("这一行会输出吗")
+    return "非正数"
+
+print(check(5))</pre>
+        <div class="answrap"><span class="alabel">输出：</span><input class="ansline" placeholder="在这里写出运行结果"></div>
+        <div class="explain">
+          <div class="ex-h">正确答案：<b>正数</b></div>
+          <p>5 大于 0，进入 if 分支，执行 <code>return "正数"</code> —— 函数在这一刻<b>立刻结束</b>，所以下一行的 <code>print("这一行会输出吗")</code> 永远执行不到，屏幕上不会出现这句话。</p>
+          <p>最下面的 <code>return "非正数"</code> 也不会执行，因为函数已经返回了。</p>
+          <p><span class="key">只输出「正数」三个字，别把"这一行会输出吗"也算进答案。</span>这道题专门用来分辨"以为 return 后面还会继续执行"的错误直觉。</p>
+        </div>
+      </li>
+
+    </ol>
+
+
+  </div>
+</div>
+
+<script src="secure.js"></script>
+<script src="exam.js"></script>
+
+
+</body>
+</html>
